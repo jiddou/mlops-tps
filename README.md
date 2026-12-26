@@ -1,5 +1,7 @@
 # TP 3 à 7 • MLOps — Université de Nouakchott
 
+**Mohamed Abderrahim Jiddou** · Matricule **C22869**
+
 Classification pédagogique Breast Cancer Wisconsin. Usage médical exclu.
 Les 569 observations proviennent de load_breast_cancer dans scikit-learn 1.6.1.
 Les 30 mesures suivent l'ordre de feature_names. La classe 0 désigne une tumeur maligne et 1 une tumeur bénigne.
