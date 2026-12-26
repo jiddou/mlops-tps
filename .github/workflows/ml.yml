@@ -1,0 +1,28 @@
+name: Validation MLOps
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: pytest -v test_model.py
+      - run: PROMOTE=1 python train.py
+      - run: pytest -sv test_api.py
+      - run: python drift.py
+      - run: docker compose up -d --build
+      - run: curl -fsS --retry 15 --retry-connrefused http://localhost:8000/health
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultats
+          path: |
+            rapport.md
+            *.csv
+            registry.db
+            mlruns/
+            model.joblib
